@@ -30,7 +30,7 @@ pub fn derive_recap(item: TokenStream) -> TokenStream {
         quote! {
             impl #impl_generics std::str::FromStr for #item_ident #ty_generics #where_clause {
                 type Err = recap::Error;
-                fn from_str(s: &str) -> Result<Self, Self::Err> {
+                fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
                     recap::lazy_static! {
                         static ref RE: recap::Regex = recap::Regex::new(#regex)
                             .expect("Failed to compile regex");
@@ -49,7 +49,7 @@ pub fn derive_recap(item: TokenStream) -> TokenStream {
     let impl_inner = quote! {
         impl #impl_generics std::convert::TryFrom<& #(#lifetimes)* str> for #item_ident #ty_generics #where_clause {
             type Error = recap::Error;
-            fn try_from(s: & #(#also_lifetimes)* str) -> Result<Self, Self::Error> {
+            fn try_from(s: & #(#also_lifetimes)* str) -> std::result::Result<Self, Self::Error> {
                 recap::lazy_static! {
                     static ref RE: recap::Regex = recap::Regex::new(#regex)
                         .expect("Failed to compile regex");
